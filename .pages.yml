@@ -1,0 +1,94 @@
+# Configuração do Pages CMS (https://app.pagescms.org)
+# Cada item abaixo vira uma tela no painel. Salvar no painel = commit na main
+# = o Cloudflare republica o site sozinho.
+
+media:
+  input: public/assets
+  output: /assets
+
+content:
+  - name: live-destaque
+    label: Live em destaque
+    type: file
+    path: src/conteudo/live-destaque.json
+    format: json
+    fields:
+      - name: number
+        label: Número da live
+        type: number
+      - name: title
+        label: Título
+        type: string
+        required: true
+      - name: kicker
+        label: Chamada (linha acima do título)
+        type: string
+      - name: description
+        label: Descrição
+        type: text
+      - name: status
+        label: Situação
+        type: select
+        options:
+          values:
+            - value: upcoming
+              label: Em breve
+            - value: live
+              label: Ao vivo agora
+            - value: finished
+              label: Encerrada
+      - name: youtubeUrl
+        label: Link do YouTube
+        description: Pode ficar vazio até o evento existir. Com a live "Ao vivo agora", o botão principal leva pra cá.
+        type: string
+      - name: tags
+        label: Assuntos da live
+        type: string
+        list: true
+
+  - name: bancada
+    label: Bancada
+    type: file
+    path: src/conteudo/bancada.json
+    format: json
+    fields:
+      - name: bancada
+        label: Quem senta à mesa
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: Nome
+            type: string
+            required: true
+          - name: role
+            label: Papel na mesa
+            type: string
+          - name: initials
+            label: Iniciais
+            type: string
+          - name: avatar
+            label: Avatar
+            type: image
+
+  - name: assuntos
+    label: Assuntos da casa
+    type: file
+    path: src/conteudo/assuntos.json
+    format: json
+    fields:
+      - name: assuntos
+        label: Assuntos
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Nome
+            type: string
+            required: true
+          - name: icon
+            label: Número do ícone
+            type: string
+          - name: text
+            label: Texto
+            type: text
