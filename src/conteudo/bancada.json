@@ -1,0 +1,22 @@
+{
+  "bancada": [
+    {
+      "name": "Felipe",
+      "role": "Mesa, games, música e produção",
+      "initials": "FZ",
+      "avatar": "/assets/avatar-felipe.webp"
+    },
+    {
+      "name": "Will",
+      "role": "Mesa, produção e olhar de game design",
+      "initials": "WL",
+      "avatar": "/assets/avatar-will.webp"
+    },
+    {
+      "name": "KV",
+      "role": "Mesa, tokusatsu, games e caos autorizado",
+      "initials": "KV",
+      "avatar": "/assets/avatar-kv.webp"
+    }
+  ]
+}
