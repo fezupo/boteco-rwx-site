@@ -63,6 +63,8 @@ O conteúdo editável mora em `src/conteudo/`, em arquivos JSON simples:
 | `bancada.json` | Quem senta à mesa: nome, papel, iniciais e avatar |
 | `assuntos.json` | Os assuntos da casa |
 
+Esses arquivos também são editáveis pelo painel do **Pages CMS** (https://app.pagescms.org), configurado em `.pages.yml`. Cada "Salvar" no painel vira um commit na `main`, e o site se republica sozinho.
+
 O resto (`src/components`, `src/layouts`, `src/styles`) é o motor e a identidade visual. Mudar o conteúdo não mexe no visual, e vice-versa.
 
 ## Hospedagem
