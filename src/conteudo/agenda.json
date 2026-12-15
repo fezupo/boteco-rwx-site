@@ -1,0 +1,34 @@
+{
+  "dias": [
+    {
+      "quando": "SEXTA · 20H30",
+      "cor": "azul",
+      "titulo": "Resenha de sexta",
+      "texto": "Pauta solta: o que rolou na semana em games, anime e o que mais cair na mesa. Se a pauta for pro caralho, melhor ainda.",
+      "destaque": false,
+      "temporada": "",
+      "link": "",
+      "linkTexto": ""
+    },
+    {
+      "quando": "SÁBADO · 20H30",
+      "cor": "rosa",
+      "titulo": "Sábado no Boteco",
+      "texto": "Tema da noite, convidado de vez em quando e opinião sem filtro. O chat discute junto e ninguém sai sem levar uma.",
+      "destaque": false,
+      "temporada": "",
+      "link": "",
+      "linkTexto": ""
+    },
+    {
+      "quando": "DOMINGO · 20H30",
+      "cor": "laranja",
+      "titulo": "Jogatina na Mesa",
+      "texto": "Um jogo por temporada, jogado até zerar, e a conversa é só sobre ele.",
+      "destaque": true,
+      "temporada": "Final Fantasy VII",
+      "link": "https://www.youtube.com/watch?v=IDReWnwAgpc",
+      "linkTexto": "Assistir o episódio #01"
+    }
+  ]
+}

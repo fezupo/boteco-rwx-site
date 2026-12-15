@@ -1,0 +1,31 @@
+{
+  "cortes": [
+    {
+      "titulo": "MADOKA MAGICA: o anime fofinho que arranca cabeças",
+      "link": "https://www.youtube.com/watch?v=-Zs4_fzja08",
+      "thumb": "/assets/corte-madoka.webp"
+    },
+    {
+      "titulo": "GTA 6 é chato? Até o Gera desistiu de jogar",
+      "link": "https://www.youtube.com/watch?v=aWQS-Vv3Xmw",
+      "thumb": "/assets/corte-gta6.webp"
+    },
+    {
+      "titulo": "O pior monstro da academia era a rainha das formigas",
+      "link": "https://www.youtube.com/watch?v=bJ3tAp_glaw",
+      "thumb": "/assets/corte-rainha-formigas.webp"
+    }
+  ],
+  "shorts": [
+    {
+      "titulo": "Banido do ChatGPT sem motivo!",
+      "link": "https://www.youtube.com/shorts/QJb607JJKJQ",
+      "thumb": "/assets/short-banido-chatgpt.webp"
+    },
+    {
+      "titulo": "Velho demais pra anime? 44 anos e contando",
+      "link": "https://www.youtube.com/shorts/16-PEVvVGaQ",
+      "thumb": "/assets/short-44-e-contando.webp"
+    }
+  ]
+}

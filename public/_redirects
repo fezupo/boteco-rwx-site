@@ -1,0 +1,6 @@
+# Páginas do esqueleto antigo agora são seções da página única.
+/lives    /#agenda  301
+/agenda   /#agenda  301
+/cortes   /#cortes  301
+/mesa     /#mesa    301
+/sobre    /#mesa    301

@@ -1,75 +1,241 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Hero from '../components/Hero.astro';
-import SectionHeading from '../components/SectionHeading.astro';
-import TopicGrid from '../components/TopicGrid.astro';
-import CrewGrid from '../components/CrewGrid.astro';
-import { featuredLive } from '../data/lives';
+import casa from '../conteudo/casa.json';
+import rodada from '../conteudo/proxima-rodada.json';
+import agenda from '../conteudo/agenda.json';
+import cortes from '../conteudo/cortes.json';
+import bancada from '../conteudo/bancada.json';
+import placar from '../conteudo/placar.json';
 import { withBase } from '../utils/paths';
+
+// Tema escrito na mão no painel de edição vale mais que o robô do YouTube.
+const temaManual = (rodada.tema ?? '').trim();
+const quandoManual = (rodada.quando ?? '').trim();
+const linkManual = (rodada.link ?? '').trim();
+const painel = casa.painel.replace(/\/$/, '');
+const fmt = (n: number) => n.toLocaleString('pt-BR');
+const img = (path: string) => withBase(path);
 ---
 
 <BaseLayout>
-  <Hero />
-
-  <section id="rodada" class="section-pad section-dark">
-    <div class="container split-feature">
-      <SectionHeading
-        eyebrow="PRÓXIMA RODADA"
-        title={`LIVE ${String(featuredLive.number).padStart(2, '0')}`}
-        text="O tema muda. A mesa continua sendo a mesma: jogar, conversar e deixar o chat entrar na briga."
+  <section id="topo" class="hero">
+    <div class="hero-art">
+      <img
+        class="hero-bg"
+        src={img('/assets/boteco-rwx-background.webp')}
+        alt=""
+        width="1672"
+        height="941"
+        fetchpriority="high"
       />
-      <article class="live-ticket">
-        <span class="ticket-kicker">{featuredLive.kicker}</span>
-        <h3>{featuredLive.title}</h3>
-        <p>{featuredLive.description}</p>
-        <div class="tag-row">
-          {featuredLive.tags.map((tag) => <span>{tag}</span>)}
+      <div class="hero-fade" aria-hidden="true"></div>
+    </div>
+    <div class="hero-slot">
+      <div class="hero-panel">
+        <p class="kicker">{casa.chamada}</p>
+        <h1>{casa.titulo} <span>{casa.tituloDestaque}</span></h1>
+        <p class="hero-desc">{casa.descricao}</p>
+
+        <div
+          class="next-round"
+          data-proxima
+          data-estado={temaManual ? 'manual' : 'padrao'}
+          data-fonte={`${painel}/data/proxima_live.json`}
+        >
+          <p class="next-label">
+            <span class="next-dot" aria-hidden="true"></span>
+            <span data-proxima-quando>PRÓXIMA RODADA · {quandoManual || 'SEXTA · 20H30'}</span>
+          </p>
+          <p class="next-title" data-proxima-tema>{temaManual || 'Tema saindo do forno. Fica de olho.'}</p>
         </div>
-        <a class="text-link" href={withBase('/agenda')}>Abrir agenda →</a>
-      </article>
-    </div>
-  </section>
 
-  <section class="section-pad">
-    <div class="container">
-      <SectionHeading
-        eyebrow="ESCOLHA A PRATELEIRA"
-        title="O assunto muda. O espírito não."
-        text="Não queremos parecer um portal genérico de cultura nerd. Cada tema entra na mesa do nosso jeito."
-      />
-      <TopicGrid />
-    </div>
-  </section>
-
-  <section class="section-pad section-bar">
-    <div class="container bar-callout">
-      <span class="pixel-heart" aria-hidden="true">♥ ♥ ♡</span>
-      <div>
-        <span class="eyebrow">SEM CONTEÚDO INDUSTRIAL</span>
-        <h2>A live acaba. A conversa continua.</h2>
-        <p>Lives, cortes e pequenos contextos vão ganhando espaço conforme fizerem sentido. Sem fábrica de postagem.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" data-proxima-link href={linkManual || casa.youtube} target="_blank" rel="noopener">
+            {linkManual ? 'Entrar na sala de espera' : 'Sentar à mesa no YouTube'}
+          </a>
+          <a class="btn btn-ghost" href="#agenda">Ver a agenda</a>
+        </div>
       </div>
-      <a class="button button-ghost" href={withBase('/cortes')}>Ver a área de cortes</a>
     </div>
   </section>
 
-  <section class="section-pad">
-    <div class="container">
-      <SectionHeading
-        eyebrow="A MESA"
-        title="Três vozes. Uma rodada."
-        text="O site organiza a casa, mas o Boteco existe por causa da química da bancada e de quem chega no chat."
-      />
-      <CrewGrid />
+  <section id="agenda" class="wrap section">
+    <p class="kicker section-kicker c-azul">AGENDA DA CASA</p>
+    <h2>Quando o boteco abre</h2>
+    <p class="section-lead">Toda semana, mesmo balcão. Chegou atrasado? Puxa uma cadeira que a resenha não tem hora pra acabar.</p>
+    <div class="agenda-grid">
+      {agenda.dias.map((dia) => (
+        <article class:list={['card', 'agenda-card', { 'is-destaque': dia.destaque }]}>
+          <p class:list={['agenda-when', `c-${dia.cor || 'azul'}`]}>{dia.quando}</p>
+          <h3>{dia.titulo}</h3>
+          <p>{dia.texto}</p>
+          {dia.temporada && (
+            <p class="agenda-season">Temporada atual: <span>{dia.temporada}</span></p>
+          )}
+          {dia.link && (
+            <a class="agenda-link" href={dia.link} target="_blank" rel="noopener">{dia.linkTexto || 'Assistir'}</a>
+          )}
+        </article>
+      ))}
     </div>
   </section>
 
-  <section class="section-pad final-call">
-    <div class="container final-call-inner">
-      <span class="eyebrow">ATÉ A PRÓXIMA RODADA</span>
-      <h2>O Boteco está só começando.</h2>
-      <p>Quando a próxima mesa abrir, você já sabe onde sentar.</p>
-      <a class="button button-primary" href={withBase('/agenda')}>Ver o que vem aí</a>
+  <section id="cortes" class="wrap section">
+    <p class="kicker section-kicker c-rosa">CORTES E SHORTS</p>
+    <h2>O que rolou na mesa</h2>
+    <p class="section-lead">Não deu pra ficar as três horas? Os melhores momentos viraram petisco.</p>
+    <div class="cortes-grid">
+      {cortes.cortes.map((corte) => (
+        <a class="card corte" href={corte.link} target="_blank" rel="noopener">
+          <img src={img(corte.thumb)} alt="" width="720" height="405" loading="lazy" />
+          <span class="corte-body">
+            <span class="corte-tag">CORTE</span>
+            <span class="corte-title">{corte.titulo}</span>
+          </span>
+        </a>
+      ))}
+    </div>
+    <div class="shorts-grid">
+      {cortes.shorts.map((short) => (
+        <a class="short" href={short.link} target="_blank" rel="noopener" aria-label={`Short: ${short.titulo}`}>
+          <img src={img(short.thumb)} alt="" width="400" height="711" loading="lazy" />
+        </a>
+      ))}
+      <a class="more-card" href={`${casa.youtube}/shorts`} target="_blank" rel="noopener">
+        <strong>Tem muito mais no balcão</strong>
+        <span>Ver todos os cortes e Shorts</span>
+      </a>
+    </div>
+  </section>
+
+  <section id="mesa" class="wrap section">
+    <p class="kicker section-kicker">A MESA</p>
+    <h2>Quem senta à mesa</h2>
+    <p class="section-lead">Quatro amigos, opinião demais e nenhuma vontade de concordar. A diversão vem primeiro, os números a gente vê depois.</p>
+    <div class="mesa-grid">
+      {bancada.bancada.map((pessoa) => (
+        <article class="card pessoa">
+          <img src={img(pessoa.avatar)} alt={`Avatar do ${pessoa.name}`} width="96" height="96" loading="lazy" />
+          <h3>{pessoa.name}</h3>
+          <p>{pessoa.role}</p>
+        </article>
+      ))}
+    </div>
+    <div class="balcao">
+      <img src={img('/assets/ayame-balcao.webp')} alt="Ayame, apresentadora do Boteco RWX, dando boas-vindas no balcão" width="720" height="900" loading="lazy" />
+      <div class="balcao-text">
+        <p class="kicker c-rosa">NO BALCÃO</p>
+        <h3>{casa.ayame.titulo}</h3>
+        <p>{casa.ayame.texto}</p>
+        <p class="bordao">{casa.ayame.bordao}</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="placar" class="wrap section">
+    <div class="card placar" data-placar data-fonte={`${painel}/data/placar.json`}>
+      <div class="placar-head">
+        <p class="kicker section-kicker c-azul">O PLACAR DA CASA</p>
+        <h2>A conta até agora</h2>
+      </div>
+      <div class="placar-nums">
+        <div><strong data-placar-inscritos>{fmt(placar.inscritos)}</strong><span>fregueses inscritos</span></div>
+        <div><strong data-placar-lives>{fmt(placar.lives)}</strong><span>lives na conta</span></div>
+        <div><strong data-placar-horas>{fmt(placar.horas)} h</strong><span>de mesa assistidas</span></div>
+      </div>
+      <a class="placar-link" href={casa.painel} target="_blank" rel="noopener">Ver o painel completo</a>
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  // Próxima live e placar chegam do painel (atualizado pelo coletor no Mac).
+  // Se o painel não responder, a página fica com o texto padrão, sem buraco.
+  const TZ = 'America/Sao_Paulo';
+  const DIAS = ['DOMINGO', 'SEGUNDA', 'TERÇA', 'QUARTA', 'QUINTA', 'SEXTA', 'SÁBADO'];
+
+  const partes = (date: Date) => {
+    const p = Object.fromEntries(
+      new Intl.DateTimeFormat('en-GB', {
+        timeZone: TZ,
+        weekday: 'short',
+        day: '2-digit',
+        month: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+        hourCycle: 'h23',
+      })
+        .formatToParts(date)
+        .map((x) => [x.type, x.value]),
+    );
+    const idx = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(p.weekday);
+    return { dia: DIAS[idx], idx, dd: p.day, mm: p.month, hh: p.hour, mi: p.minute };
+  };
+
+  const rotulo = (date: Date) => {
+    const p = partes(date);
+    const hora = p.mi === '00' ? `${p.hh}H` : `${p.hh}H${p.mi}`;
+    return `${p.dia}, ${p.dd}/${p.mm} · ${hora}`;
+  };
+
+  // Sem live agendada: mostra a data da próxima sexta (ou hoje, se for sexta antes do fim da live).
+  const proximaSexta = () => {
+    const agora = new Date();
+    for (let i = 0; i < 8; i++) {
+      const d = new Date(agora.getTime() + i * 86400000);
+      const p = partes(d);
+      if (p.idx === 5 && (i > 0 || Number(p.hh) < 23)) return `SEXTA, ${p.dd}/${p.mm} · 20H30`;
+    }
+    return 'SEXTA · 20H30';
+  };
+
+  const limpaTitulo = (t: string) => t.replace(/\s*[|·-]\s*boteco rwx\s*$/i, '').trim();
+
+  const caixa = document.querySelector<HTMLElement>('[data-proxima]');
+  if (caixa && caixa.dataset.estado !== 'manual') {
+    const quando = caixa.querySelector<HTMLElement>('[data-proxima-quando]');
+    const tema = caixa.querySelector<HTMLElement>('[data-proxima-tema]');
+    const botao = document.querySelector<HTMLAnchorElement>('[data-proxima-link]');
+    if (quando) quando.textContent = `PRÓXIMA RODADA · ${proximaSexta()}`;
+
+    fetch(`${caixa.dataset.fonte}?t=${Date.now()}`, { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((live) => {
+        if (!live || !live.titulo || !live.url) return;
+        const inicio = live.inicio ? new Date(live.inicio) : null;
+        const agora = Date.now();
+        const aoVivo = live.status === 'live';
+        // Live que já devia ter acabado não fica pendurada no site.
+        if (!aoVivo && (!inicio || inicio.getTime() < agora - 4 * 3600000)) return;
+        if (aoVivo && inicio && inicio.getTime() < agora - 8 * 3600000) return;
+
+        caixa.dataset.estado = aoVivo ? 'live' : 'agendada';
+        if (quando) quando.textContent = aoVivo ? 'AO VIVO AGORA' : `PRÓXIMA RODADA · ${rotulo(inicio as Date)}`;
+        if (tema) tema.textContent = limpaTitulo(live.titulo);
+        if (botao) {
+          botao.href = live.url;
+          botao.textContent = aoVivo ? 'Entrar na live agora' : 'Entrar na sala de espera';
+        }
+      })
+      .catch(() => {});
+  }
+
+  const placar = document.querySelector<HTMLElement>('[data-placar]');
+  if (placar) {
+    fetch(`${placar.dataset.fonte}?t=${Date.now()}`, { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((dados) => {
+        const linha = dados && Array.isArray(dados.rows) ? dados.rows[0] : null;
+        if (!linha) return;
+        const num = (v: unknown) => Math.round(Number(v)).toLocaleString('pt-BR');
+        const set = (sel: string, txt: string) => {
+          const el = placar.querySelector(sel);
+          if (el) el.textContent = txt;
+        };
+        if (Number.isFinite(Number(linha.inscritos))) set('[data-placar-inscritos]', num(linha.inscritos));
+        if (Number.isFinite(Number(linha.lives))) set('[data-placar-lives]', num(linha.lives));
+        if (Number.isFinite(Number(linha.horas_assistidas))) set('[data-placar-horas]', `${num(linha.horas_assistidas)} h`);
+      })
+      .catch(() => {});
+  }
+</script>
