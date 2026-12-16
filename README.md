@@ -39,13 +39,7 @@ npm run preview
 
 ## Asset visual principal
 
-A Home espera o cenário oficial do Boteco em:
-
-```text
-public/assets/boteco-rwx-background.webp
-```
-
-O derivado recomendado é 1440x810 em WebP, aproximadamente 151 KB. O PNG original das transmissões não deve ser servido diretamente na Home.
+O cenário do Boteco fica em `public/assets/boteco-rwx-background.webp` (1672x941, gerado do `Plano_Fundo_Boteco_RWX.png`). O PNG original não deve ser servido direto.
 
 ## Fluxo
 
@@ -55,17 +49,11 @@ O derivado recomendado é 1440x810 em WebP, aproximadamente 151 KB. O PNG origin
 
 ## Conteúdo e motor
 
-O conteúdo editável mora em `src/conteudo/`, em arquivos JSON simples:
+O site é uma página só (`src/pages/index.astro`), com as seções Agenda, Cortes, A Mesa e Números. O conteúdo editável mora em `src/conteudo/` e aparece no painel do **Pages CMS** (`.pages.yml`). Detalhes, inclusive a próxima live automática, em `docs/CONTENT_GUIDE.md`.
 
-| Arquivo | O que tem |
-| --- | --- |
-| `live-destaque.json` | A live em destaque (Hero, Lives, Agenda) |
-| `bancada.json` | Quem senta à mesa: nome, papel, iniciais e avatar |
-| `assuntos.json` | Os assuntos da casa |
+O visual mora em `src/styles/site.css` e `src/layouts/BaseLayout.astro`. Mudar o conteúdo não mexe no visual, e vice-versa.
 
-Esses arquivos também são editáveis pelo painel do **Pages CMS** (https://app.pagescms.org), configurado em `.pages.yml`. Cada "Salvar" no painel vira um commit na `main`, e o site se republica sozinho.
-
-O resto (`src/components`, `src/layouts`, `src/styles`) é o motor e a identidade visual. Mudar o conteúdo não mexe no visual, e vice-versa.
+As páginas do esqueleto antigo (`/lives`, `/agenda`, `/cortes`, `/mesa`, `/sobre`) redirecionam para as seções da página única (`public/_redirects`, Cloudflare).
 
 ## Hospedagem
 
@@ -75,4 +63,4 @@ O resto (`src/components`, `src/layouts`, `src/styles`) é o motor e a identidad
 
 - `docs/LANDMARK_00.md`: baseline inicial
 - `docs/PROJECT_STATUS.md`: checkpoint vivo
-- `docs/CONTENT_GUIDE.md`: manutenção simples de conteúdo
+- `docs/CONTENT_GUIDE.md`: conteúdo, painel de edição e próxima live automática

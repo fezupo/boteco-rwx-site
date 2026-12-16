@@ -2,21 +2,23 @@
   "bancada": [
     {
       "name": "Felipe",
-      "role": "Mesa, games, música e produção",
-      "initials": "FZ",
+      "role": "O dono do boteco. Puxa a pauta, segura o controle e conta as histórias.",
       "avatar": "/assets/avatar-felipe.webp"
     },
     {
       "name": "Will",
-      "role": "Mesa, produção e olhar de game design",
-      "initials": "WL",
+      "role": "O cara dos games e do game design. Sabe por que o jogo funciona e vai te explicar.",
       "avatar": "/assets/avatar-will.webp"
     },
     {
       "name": "KV",
-      "role": "Mesa, tokusatsu, games e caos autorizado",
-      "initials": "KV",
+      "role": "O oráculo da mesa. Solta uma previsão, todo mundo ri e depois ela acontece. Contraponto irônico, tokusatsu e caos autorizado.",
       "avatar": "/assets/avatar-kv.webp"
+    },
+    {
+      "name": "Léo",
+      "role": "Anime até o osso, igual ao Felipe. Quando o papo vira tokusatsu, fecha com o KV e ninguém segura os dois.",
+      "avatar": "/assets/avatar-leo.webp"
     }
   ]
 }

@@ -1,0 +1,14 @@
+{
+  "youtube": "https://www.youtube.com/channel/UCtRMnlwZuiYyLvq7SISUCDQ",
+  "painel": "https://fezupo.github.io/boteco-painel/",
+  "chamada": "CONVERSA NERD COM PERMISSÃO TOTAL",
+  "titulo": "Puxa a cadeira.",
+  "tituloDestaque": "A conversa já começou.",
+  "descricao": "Anime, games, tokusatsu e música numa mesa de bar ao vivo. Sem roteiro engessado, sem papas na língua e com o chat sentado junto.",
+  "slogan": "Aqui o freguês não só assiste. Ele senta à mesa.",
+  "ayame": {
+    "titulo": "Ayame, a dona do balcão",
+    "texto": "Apresentadora oficial e esposa do dono do boteco. Ela abre a casa, segura o freguês e não deixa ninguém sair sem pagar a conta da resenha.",
+    "bordao": "\"Chega mais, freguês.\""
+  }
+}
