@@ -95,16 +95,20 @@ const img = (path: string) => withBase(path);
         </a>
       ))}
     </div>
-    <div class="shorts-grid">
-      {cortes.shorts.map((short) => (
-        <a class="short" href={short.link} target="_blank" rel="noopener" aria-label={`Short: ${short.titulo}`}>
-          <img src={img(short.thumb)} alt="" width="400" height="711" loading="lazy" />
-        </a>
-      ))}
-      <a class="more-card" href={`${casa.youtube}/shorts`} target="_blank" rel="noopener">
-        <strong>Tem muito mais no balcão</strong>
-        <span>Ver todos os cortes e Shorts</span>
-      </a>
+    <div class="shorts-band">
+      <div class="shorts-text">
+        <p class="corte-tag">SHORTS</p>
+        <h3>Petisco de um minuto</h3>
+        <p>Os melhores momentos da mesa em menos de um minuto. Perfeito pra fila do banco.</p>
+        <a class="btn btn-ghost" href={`${casa.youtube}/shorts`} target="_blank" rel="noopener">Ver todos os Shorts</a>
+      </div>
+      <div class="shorts-list">
+        {cortes.shorts.map((short) => (
+          <a class="short" href={short.link} target="_blank" rel="noopener" aria-label={`Short: ${short.titulo}`}>
+            <img src={img(short.thumb)} alt="" width="400" height="711" loading="lazy" />
+          </a>
+        ))}
+      </div>
     </div>
   </section>
 

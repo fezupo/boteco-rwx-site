@@ -549,19 +549,57 @@ p {
   line-height: 1.3;
 }
 
-.shorts-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 16px;
+.shorts-band {
   margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px 32px;
+  padding: clamp(20px, 2.6vw, 32px);
+  background: var(--card-alt);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.shorts-text {
+  flex: 1 1 280px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.shorts-text h3 {
+  font-size: clamp(26px, 3vw, 38px);
+  line-height: 1.1;
+  font-weight: 900;
+}
+
+.shorts-text p {
+  color: var(--muted);
+  max-width: 420px;
+}
+
+.shorts-text .corte-tag {
+  color: var(--pink);
+}
+
+.shorts-text .btn {
+  margin-top: 6px;
+}
+
+.shorts-list {
+  flex: 0 1 auto;
+  display: flex;
+  gap: 16px;
 }
 
 .short {
-  position: relative;
-  border-radius: var(--radius);
-  overflow: hidden;
+  display: block;
+  width: clamp(140px, 15vw, 200px);
   aspect-ratio: 9 / 16;
-  max-height: 420px;
+  border-radius: 16px;
+  overflow: hidden;
   border: 1px solid var(--line);
   transition: border-color 0.15s ease, transform 0.15s ease;
 }
@@ -572,27 +610,22 @@ p {
   object-fit: cover;
 }
 
-.more-card {
-  border-radius: var(--radius);
-  background: var(--card-alt);
-  border: 1px dashed rgba(255, 255, 255, 0.25);
-  text-decoration: none;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 8px;
-  padding: 24px;
-  min-height: 180px;
+/* Do tablet pra cima os Shorts vêm primeiro e o texto preenche o resto da faixa. */
+@media (min-width: 761px) {
+  .shorts-list {
+    order: -1;
+  }
 }
 
-.more-card strong {
-  font-size: 20px;
-  line-height: 1.2;
-}
+@media (max-width: 560px) {
+  .shorts-list {
+    flex: 1 1 100%;
+  }
 
-.more-card span {
-  color: var(--orange);
-  font-weight: 800;
+  .short {
+    flex: 1 1 0;
+    width: auto;
+  }
 }
 
 /* A mesa */
